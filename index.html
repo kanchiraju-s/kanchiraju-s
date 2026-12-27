@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aneesh Siddhartha Kanchiraju</title>
+<meta name="claude:search" content="A minimal personal website for a software engineer: a short bio, a list of projects with their status, and a small blog whose posts open on the same page. Navy text on white, one quiet column, no images. Also a portfolio, bio page or personal homepage.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1830);
+  --ink:light-dark(#14264a,#e9eef7);
+  --soft:light-dark(#53617d,#a3b1cb);
+  --line:light-dark(#dfe4ed,#24345a);
+  --code:light-dark(#f5f7fb,#122142)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:auto;padding:0 24px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;line-height:1.25;text-wrap:balance}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:24px;padding-block:20px}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav{display:flex;gap:24px;color:var(--soft)}nav a:hover{color:var(--ink)}
+.brand{font-weight:600}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#about">Aneesh Siddhartha</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#writing">Writing</a></nav>
+</div></header>
+
+<main class="wrap">
+<div id="home">
+
+<style>
+#about{padding:clamp(40px,9vw,88px) 0 clamp(48px,8vw,80px)}
+#about h1{font-size:clamp(30px,5.5vw,40px);letter-spacing:-.015em;margin-bottom:24px}
+#about p+p{margin-top:16px}#about .lead{font-size:20px;line-height:1.55}
+</style>
+<section id="about">
+  <h1>Aneesh Siddhartha Kanchiraju</h1>
+  <p class="lead">I work on turning neural network graphs into programs that run efficiently on hardware.</p>
+  <p>I’m a software engineer at Jio, working on compilers for LLM inference. Before compilers, my foundation was Java backend engineering.</p>
+  <p>I learn by building things from scratch, and I write here to find out what I actually understand.</p>
+  <!-- Add your links, then remove these comment marks:
+  <p><a href="https://github.com/YOUR-NAME">GitHub</a> &nbsp; <a href="mailto:YOU@EXAMPLE.COM">YOU@EXAMPLE.COM</a></p>
+  -->
+</section>
+
+<style>
+.list{border-top:1px solid var(--line);padding:28px 0 clamp(48px,8vw,80px)}
+.list h2{font-size:22px;margin-bottom:12px}
+.list ul{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:16px 0}
+.list h3{font-size:17px}.list li p{grid-column:1;color:var(--soft);font-size:16px;line-height:1.55}
+.tag{color:var(--soft);font-size:15px;line-height:21px}
+</style>
+
+<!-- PROJECTS: copy one <li> to add another. To link a project, wrap its name in <a href="…">. -->
+<section class="list" id="projects">
+  <h2>Projects for 2027</h2>
+  <ul>
+    <li><h3>3D renderer in C++</h3><span class="tag">Planned</span>
+      <p>A software renderer that turns 3D models into pixels without a graphics library, following Dmitry Sokolov’s tinyrenderer.</p></li>
+    <li><h3>Transformer from scratch</h3><span class="tag">In progress</span>
+      <p>Embeddings, positional encoding and attention in plain NumPy, derived step by step from vectors and matrices.</p></li>
+    <li><h3>Tiny LLM engine</h3><span class="tag">Planned</span>
+      <p>A small program that loads a language model’s weights and generates text, one token at a time.</p></li>
+    <li><h3>Chat server</h3><span class="tag">Planned</span>
+      <p>A chat server hosted on my own PC at home.</p></li>
+  </ul>
+</section>
+
+<!-- WRITING: this list builds itself from the <article> blocks below. -->
+<section class="list" id="writing">
+  <h2>Writing</h2>
+  <ul id="posts"></ul>
+</section>
+</div>
+
+<style>
+article{padding:clamp(24px,5vw,48px) 0 clamp(56px,9vw,96px)}
+article h1{font-size:clamp(28px,5vw,36px);letter-spacing:-.015em}
+article .meta{color:var(--soft);font-size:15px;margin:10px 0 32px}
+article h2{font-size:21px;margin:36px 0 10px}article p{margin-bottom:18px}
+article pre{overflow-x:auto;background:var(--code);border-radius:6px;padding:16px 18px;margin:0 0 20px;font:14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);margin-bottom:16px}
+</style>
+
+<!-- POSTS: newest first. To publish one, copy an <article>, then give it a unique id
+     (small letters and hyphens), a date and a one-line summary. -->
+<article id="graph-compiler" data-date="Sample" data-summary="Why the graph matters before any kernel does." hidden>
+  <h1>What a graph compiler does to an LLM</h1>
+  <p class="meta">Sample post, to be replaced</p>
+  <p>A model arrives as a graph. Each node is an operation, and each edge is a tensor passed from one to the next. Run it exactly as written and it gives the right answer slowly.</p>
+  <h2>Small nodes add up</h2>
+  <p>Llama normalises its activations with RMSNorm. In an exported graph, that one idea can turn into six nodes:</p>
+  <pre>Pow → ReduceMean → Add → Sqrt → Div → Mul</pre>
+  <p>Run separately, each node may read its input from memory and write its result back. The arithmetic is cheap. The trips to memory are not.</p>
+  <h2>Fusion puts the idea back together</h2>
+  <p>A graph compiler recognises the pattern and replaces it with a single operation. The intermediate tensors no longer need to leave the chip, and the hardware gets one larger piece of work to schedule.</p>
+  <p>Much of the job is like this: recover what the model’s author meant, then express it in a form that suits the machine.</p>
+</article>
+
+<article id="attention" data-date="Sample" data-summary="Three lines of NumPy, and what each one is for." hidden>
+  <h1>Attention, starting from a dot product</h1>
+  <p class="meta">Sample post, to be replaced</p>
+  <p>A dot product measures how well two vectors line up. Attention uses that to decide which tokens should listen to which.</p>
+  <pre>scores  = Q @ K.T / np.sqrt(K.shape[-1])
+weights = softmax(scores)
+output  = weights @ V</pre>
+  <p>The first line compares every query with every key. The second turns each row of scores into proportions that sum to one. The third uses those proportions to mix the values.</p>
+  <h2>Why divide by the square root</h2>
+  <p>Longer vectors give dot products with a wider spread. Without the scaling, softmax would put nearly all its weight on one token, and the gradients would become very small.</p>
+</article>
+</main>
+
+<style>footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer .wrap{padding-block:24px 40px}</style>
+<footer><div class="wrap">Opinions here are my own, not my employer’s.</div></footer>
+
+<script>
+{
+  const home=document.getElementById('home'),posts=[...document.querySelectorAll('article')],list=document.getElementById('posts');
+  for(const a of posts){
+    const li=document.createElement('li'),h=document.createElement('h3'),l=document.createElement('a'),d=document.createElement('span'),p=document.createElement('p');
+    l.href='#'+a.id;l.textContent=a.querySelector('h1').textContent;h.append(l);
+    d.className='tag';d.textContent=a.dataset.date;p.textContent=a.dataset.summary;
+    li.append(h,d,p);list.append(li);
+    const b=document.createElement('a');b.className='back';b.href='#writing';b.textContent='Back to writing';a.prepend(b);
+  }
+  const show=()=>{
+    const id=location.hash.slice(1),post=posts.find(a=>a.id===id);
+    home.hidden=!!post;for(const a of posts)a.hidden=a!==post;
+    if(post||!id||id==='about')scrollTo(0,0);else document.getElementById(id)?.scrollIntoView();
+  };
+  addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
